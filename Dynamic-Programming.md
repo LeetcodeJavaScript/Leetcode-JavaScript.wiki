@@ -70,3 +70,35 @@ function minDistance(word1, word2) {
     return matrix[rows][cols];
 }
 ```
+
+### https://leetcode.com/problems/maximal-square/
+```js
+function maximalSquare(matrix) {
+    if (!matrix.length) {
+        return 0;
+    }
+    
+    let rows = matrix.length;
+    let cols = matrix[0].length;
+    let dp = Array(rows).fill({}).map(r => []);
+    let max = 0;
+    
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            if (r === 0 || c === 0) {
+                dp[r][c] = matrix[r][c] === '1' ? 1 : 0;
+            } else if (matrix[r][c] === '0') {
+                dp[r][c] = 0;
+            } else {
+                let ul = dp[r - 1][c - 1];
+                let u = dp[r - 1][c];
+                let l = dp[r][c - 1];
+                dp[r][c] = Math.min(ul, u, l) + 1;
+            }
+            max = Math.max(max, dp[r][c]);
+        }
+    }
+    
+    return max * max;
+}
+```
