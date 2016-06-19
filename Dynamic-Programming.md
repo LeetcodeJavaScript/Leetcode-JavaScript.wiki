@@ -15,7 +15,7 @@ function climbStairs(n) {
 ```
 
 ### https://leetcode.com/problems/house-robber/
-```
+```js
 function rob(nums) {
     let prev = 0;
     let curr = 0;
