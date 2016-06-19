@@ -1,4 +1,3 @@
-# Dynamic Programming
 ## Keep O(1) previous states
 
 ### https://leetcode.com/problems/climbing-stairs/
@@ -10,6 +9,18 @@ function climbStairs(n) {
     while (n--) {
         [curr, prev] = [curr + prev, curr];
     }
+    
+    return curr;
+}
+```
+
+### https://leetcode.com/problems/house-robber/
+```
+function rob(nums) {
+    let prev = 0;
+    let curr = 0;
+    
+    nums.map((v, i) => [curr, prev] = [Math.max(curr, prev + v), curr]);
     
     return curr;
 }
