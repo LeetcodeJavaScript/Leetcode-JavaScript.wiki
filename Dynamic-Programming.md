@@ -25,3 +25,19 @@ function rob(nums) {
     return curr;
 }
 ```
+
+## Keep O(n) previous states
+### https://leetcode.com/problems/unique-binary-search-trees/
+```js
+function numTrees(n) {
+    const res = Array(n + 1).fill(0).fill(1, 0, 1);
+    
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= i; j++) {
+            res[i] += res[j - 1] * res[i - j];
+        }
+    }
+    
+    return res[n];
+}
+```
