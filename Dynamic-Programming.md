@@ -41,3 +41,32 @@ function numTrees(n) {
     return res[n];
 }
 ```
+
+## Keep O(n * n) previous states
+### https://leetcode.com/problems/edit-distance/
+```js
+function minDistance(word1, word2) {
+    let rows = word1.length;
+    let cols = word2.length;
+    
+    let matrix = Array(rows + 1).fill({}).map(r => []);
+    
+    for (let r = 0; r <= rows; r++) {
+        matrix[r][0] = r;
+        for (let c = 1; c <= cols; c++) {
+            if (r === 0) {
+                matrix[r][c] = c;
+                continue;
+            }
+            
+            matrix[r][c] = Math.min(
+                matrix[r - 1][c] + 1,
+                matrix[r][c - 1] + 1,
+                matrix[r - 1][c - 1] + (word1[r - 1] === word2[c - 1] ? 0 : 1)
+            );
+        }
+    }
+    
+    return matrix[rows][cols];
+}
+```
